@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Icon } from './Icons.jsx';
+import {
+  CustomCursor,
+  Lightbox,
+  ParticleField,
+  RotatingText,
+  ScrollProgress,
+  usePointerEffects,
+} from './effects.jsx';
 import {
   profile,
   stats,
@@ -8,6 +16,9 @@ import {
   projects,
   education,
   languages,
+  gallery,
+  rotatingWords,
+  marquee,
 } from './data.js';
 
 const NAV = [
@@ -15,6 +26,7 @@ const NAV = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'gallery', label: 'Gallery' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -29,7 +41,8 @@ function useActiveSection(ids) {
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    ids.forEach((id) => {
+    // 'top' (the hero) is observed too, so no link is highlighted at the top of the page.
+    ['top', ...ids].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -149,16 +162,21 @@ function Nav() {
 function Hero() {
   return (
     <section className="hero" id="top">
+      <ParticleField />
       <div className="container hero__inner">
         <div className="hero__text">
           <p className="eyebrow">Hello, I'm</p>
-          <h1>{profile.name}</h1>
+          <h1 className="hero__name">{profile.name}</h1>
           <h2 className="hero__role">
             {profile.title}
           </h2>
-          <p className="hero__tagline">{profile.tagline}</p>
+          <p className="hero__tagline">
+            I design and build <RotatingText words={rotatingWords} />
+            <br />
+            end to end, from the systems behind them to the interfaces people use.
+          </p>
           <div className="hero__actions">
-            <a className="btn" href="#projects">
+            <a className="btn" href="#projects" data-magnetic>
               View my work <Icon name="arrow" size={16} />
             </a>
           </div>
@@ -181,8 +199,9 @@ function Hero() {
           </div>
         </div>
         <div className="hero__photo">
-          <div className="hero__photo-frame">
+          <div className="hero__photo-frame" data-tilt="14">
             <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+            <span className="hero__photo-glare" aria-hidden="true" />
           </div>
           <div className="hero__badge">
             <span className="dot" /> Open to new opportunities
@@ -232,7 +251,7 @@ function Skills() {
         <SectionHead kicker="Skills" title="What I bring to a team" />
         <div className="skills">
           {skills.map((g) => (
-            <div className="card skill-card reveal" key={g.group}>
+            <div className="card skill-card reveal" key={g.group} data-tilt="6">
               <h3>{g.group}</h3>
               <div className="tags">
                 {g.items.map((t) => (
@@ -287,7 +306,7 @@ function Projects() {
         <SectionHead kicker="Projects" title="Selected work" />
         <div className="projects">
           {projects.map((p) => (
-            <article className="card project reveal" key={p.name}>
+            <article className="card project reveal" key={p.name} data-tilt="8">
               <div className="project__icon">
                 <Icon name={p.icon} size={22} />
               </div>
@@ -304,6 +323,55 @@ function Projects() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const items = [...marquee, ...marquee];
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee__track">
+        {items.map((m, i) => (
+          <span className="marquee__item" key={i}>
+            {m}
+            <span className="marquee__star">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Gallery() {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
+  const nav = useCallback(
+    (step) => setOpen((i) => (i === null ? i : (i + step + gallery.length) % gallery.length)),
+    [],
+  );
+  return (
+    <section className="section" id="gallery">
+      <div className="container">
+        <SectionHead kicker="Gallery" title="A little more about me" />
+        <div className="gallery">
+          {gallery.map((g, i) => (
+            <button
+              type="button"
+              className="gallery__item reveal"
+              key={g.src}
+              onClick={() => setOpen(i)}
+              data-cursor="View"
+              data-tilt="6"
+              aria-label={`Open photo: ${g.caption}`}
+            >
+              <img src={g.src} alt={g.alt} loading="lazy" />
+              <span className="gallery__caption">{g.caption}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <Lightbox items={gallery} index={open} onClose={close} onNav={nav} />
     </section>
   );
 }
@@ -355,16 +423,16 @@ function Contact() {
           phone — I'll get back to you soon.
         </p>
         <div className="contact__actions">
-          <a className="btn btn--light" href={`mailto:${profile.email}`}>
+          <a className="btn btn--light" data-magnetic href={`mailto:${profile.email}`}>
             <Icon name="mail" size={18} /> {profile.email}
           </a>
-          <a className="btn btn--outline-light" href={profile.phoneLink}>
+          <a className="btn btn--outline-light" data-magnetic href={profile.phoneLink}>
             <Icon name="phone" size={18} /> {profile.phone}
           </a>
-          <a className="btn btn--outline-light" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <a className="btn btn--outline-light" data-magnetic href={profile.linkedin} target="_blank" rel="noreferrer">
             <Icon name="linkedin" size={18} /> LinkedIn
           </a>
-          <a className="btn btn--outline-light" href={profile.github} target="_blank" rel="noreferrer">
+          <a className="btn btn--outline-light" data-magnetic href={profile.github} target="_blank" rel="noreferrer">
             <Icon name="github" size={18} /> GitHub
           </a>
         </div>
@@ -375,15 +443,20 @@ function Contact() {
 
 export default function App() {
   useReveal();
+  usePointerEffects();
   return (
     <>
+      <ScrollProgress />
+      <CustomCursor />
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <About />
         <Skills />
         <Experience />
         <Projects />
+        <Gallery />
         <EducationLanguages />
         <Contact />
       </main>

@@ -125,3 +125,24 @@ export const languages = [
   { name: 'Romanian', level: 'Native' },
   { name: 'English', level: 'Fluent' },
 ];
+
+// Photos shown in the gallery (files live in public/gallery/).
+export const gallery = [
+  { src: 'gallery/g1.jpg', alt: 'Oana Nica in a black blazer against a light background', caption: 'Professional portrait' },
+  { src: 'gallery/g2.jpg', alt: 'Oana Nica seated in a bright office in a navy blazer', caption: 'In the office' },
+  { src: 'gallery/g3.jpg', alt: 'Oana Nica standing by a desk in a modern workspace', caption: 'Workspace' },
+  { src: 'gallery/g4.jpg', alt: 'Oana Nica in a patterned vest in a sunlit room', caption: 'Everyday style' },
+  { src: 'gallery/g5.jpg', alt: 'Oana Nica seated at a table in a warm interior', caption: 'Coffee break' },
+  { src: 'gallery/g6.jpg', alt: 'Oana Nica outdoors with mountains behind her', caption: 'In the mountains' },
+  { src: 'gallery/g7.jpg', alt: 'Oana Nica in an orange sweater at sunset by the water', caption: 'Sunset by the sea' },
+  { src: 'gallery/g8.jpg', alt: 'Oana Nica outdoors among green plants', caption: 'Outdoors' },
+];
+
+// Words that rotate in the hero tagline.
+export const rotatingWords = ['AI features', 'data platforms', 'cloud systems', 'user interfaces'];
+
+// Phrases in the moving strip under the hero.
+export const marquee = [
+  'AI products', 'Full stack development', 'Data systems', 'Cloud & DevOps',
+  'System design', 'User interfaces', 'APIs & services', 'Mentoring',
+];
