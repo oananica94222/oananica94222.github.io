@@ -153,16 +153,18 @@ export const languages = [
   { name: 'English', level: 'Fluent' },
 ];
 
-// Photos shown in the gallery (files live in public/gallery/).
-export const gallery = [
-  { src: 'gallery/g1.jpg', alt: 'Oana Nica in a black blazer against a light background', caption: 'Professional portrait' },
-  { src: 'gallery/g2.jpg', alt: 'Oana Nica seated in a bright office in a navy blazer', caption: 'In the office' },
-  { src: 'gallery/g3.jpg', alt: 'Oana Nica standing by a desk in a modern workspace', caption: 'Workspace' },
-  { src: 'gallery/g4.jpg', alt: 'Oana Nica in a patterned vest in a sunlit room', caption: 'Everyday style' },
-  { src: 'gallery/g5.jpg', alt: 'Oana Nica seated at a table in a warm interior', caption: 'Coffee break' },
-  { src: 'gallery/g6.jpg', alt: 'Oana Nica outdoors with mountains behind her', caption: 'In the mountains' },
-  { src: 'gallery/g7.jpg', alt: 'Oana Nica in an orange sweater at sunset by the water', caption: 'Sunset by the sea' },
-  { src: 'gallery/g8.jpg', alt: 'Oana Nica outdoors among green plants', caption: 'Outdoors' },
+// Photos in the hero slideshow, in order (files live in public/ and public/gallery/).
+// "position" picks which part of the photo stays in view when it is cropped.
+export const heroSlides = [
+  { src: 'photo.jpg', alt: 'Portrait of Oana Nica', position: '53% 30%' },
+  { src: 'gallery/g1.jpg', alt: 'Oana Nica in a black blazer against a light background' },
+  { src: 'gallery/g2.jpg', alt: 'Oana Nica seated in a bright office in a navy blazer', position: '50% 35%' },
+  { src: 'gallery/g3.jpg', alt: 'Oana Nica standing by a desk in a modern workspace', position: '50% 40%' },
+  { src: 'gallery/g4.jpg', alt: 'Oana Nica in a patterned vest in a sunlit room', position: '50% 20%' },
+  { src: 'gallery/g5.jpg', alt: 'Oana Nica seated at a table in a warm interior', position: '50% 45%' },
+  { src: 'gallery/g6.jpg', alt: 'Oana Nica outdoors with mountains behind her', position: '40% 30%' },
+  { src: 'gallery/g7.jpg', alt: 'Oana Nica in an orange sweater at sunset by the water' },
+  { src: 'gallery/g8.jpg', alt: 'Oana Nica outdoors among green plants' },
 ];
 
 // Words that rotate in the hero tagline.

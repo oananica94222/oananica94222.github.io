@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from './Icons.jsx';
+import HeroCarousel from './HeroCarousel.jsx';
 import {
   CustomCursor,
-  Lightbox,
   ParticleField,
   RotatingText,
   ScrollProgress,
@@ -16,7 +16,7 @@ import {
   projects,
   education,
   languages,
-  gallery,
+  heroSlides,
   rotatingWords,
   marquee,
 } from './data.js';
@@ -26,7 +26,6 @@ const NAV = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'gallery', label: 'Gallery' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -199,9 +198,8 @@ function Hero() {
           </div>
         </div>
         <div className="hero__photo">
-          <div className="hero__photo-frame" data-tilt="14">
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
-            <span className="hero__photo-glare" aria-hidden="true" />
+          <div className="hero__photo-frame" data-tilt="10">
+            <HeroCarousel slides={heroSlides} />
           </div>
           <div className="hero__badge">
             <span className="dot" /> Open to new opportunities
@@ -348,39 +346,6 @@ function Marquee() {
   );
 }
 
-function Gallery() {
-  const [open, setOpen] = useState(null);
-  const close = useCallback(() => setOpen(null), []);
-  const nav = useCallback(
-    (step) => setOpen((i) => (i === null ? i : (i + step + gallery.length) % gallery.length)),
-    [],
-  );
-  return (
-    <section className="section" id="gallery">
-      <div className="container">
-        <SectionHead kicker="Gallery" title="A little more about me" />
-        <div className="gallery">
-          {gallery.map((g, i) => (
-            <button
-              type="button"
-              className="gallery__item reveal"
-              key={g.src}
-              onClick={() => setOpen(i)}
-              data-cursor="View"
-              data-tilt="6"
-              aria-label={`Open photo: ${g.caption}`}
-            >
-              <img src={g.src} alt={g.alt} loading="lazy" />
-              <span className="gallery__caption">{g.caption}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <Lightbox items={gallery} index={open} onClose={close} onNav={nav} />
-    </section>
-  );
-}
-
 function EducationLanguages() {
   return (
     <section className="section" id="education">
@@ -461,7 +426,6 @@ export default function App() {
         <Skills />
         <Experience />
         <Projects />
-        <Gallery />
         <EducationLanguages />
         <Contact />
       </main>

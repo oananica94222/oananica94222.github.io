@@ -15,7 +15,7 @@ All text lives in `src/data.js`: profile, skills, experience, projects, educatio
 Change it there and the site updates. You don't need to touch the components.
 
 - Photo: `public/photo.jpg`
-- Gallery photos: `public/gallery/` (list them in `gallery` in `src/data.js`)
+- Hero slideshow photos: `public/photo.jpg` and `public/gallery/` (order and crop are set in `heroSlides` in `src/data.js`)
 - Mouse effects (cursor, particles, tilt, magnetic buttons) live in `src/effects.jsx`. They switch off automatically on touch screens and for visitors who prefer reduced motion.
 
 ## Build for hosting
