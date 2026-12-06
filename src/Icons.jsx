@@ -81,6 +81,27 @@ export function Icon({ name, size = 18 }) {
           <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
         </svg>
       );
+    case 'doc':
+      return (
+        <svg {...common} {...stroke}>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M8 13h8M8 17h5" />
+        </svg>
+      );
+    case 'cart':
+      return (
+        <svg {...common} {...stroke}>
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+      );
+    case 'pulse':
+      return (
+        <svg {...common} {...stroke}>
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      );
     case 'chart':
       return (
         <svg {...common} {...stroke}>

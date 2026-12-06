@@ -98,6 +98,7 @@ export const projects = [
       'An assistant that answers questions from a company’s own documents, with clear references so people can check each answer.',
     tags: ['AI', 'Search', 'Chat interface'],
     icon: 'chat',
+    image: 'projects/assistant.svg',
   },
   {
     name: 'AI Workflow Automation',
@@ -105,6 +106,7 @@ export const projects = [
       'A tool that takes care of repetitive tasks such as summarising requests and drafting replies, with a review step so people stay in control.',
     tags: ['AI', 'Automation', 'Human review'],
     icon: 'bolt',
+    image: 'projects/automation.svg',
   },
   {
     name: 'Analytics Dashboard',
@@ -112,6 +114,31 @@ export const projects = [
       'A live dashboard for tracking product and business metrics, with interactive charts and short AI-written summaries of key trends.',
     tags: ['Data', 'Dashboards', 'AI summaries'],
     icon: 'chart',
+    image: 'projects/dashboard.svg',
+  },
+  {
+    name: 'Smart Document Processing',
+    description:
+      'A service that reads invoices, forms and contracts, picks out the important details and turns them into clean, structured data — cutting hours of manual typing.',
+    tags: ['AI', 'Data extraction', 'Automation'],
+    icon: 'doc',
+    image: 'projects/documents.svg',
+  },
+  {
+    name: 'Online Store Platform',
+    description:
+      'A fast, mobile-friendly online store with product search, a smooth checkout, secure payments and an admin area for managing orders and stock.',
+    tags: ['Full stack', 'Payments', 'Performance'],
+    icon: 'cart',
+    image: 'projects/store.svg',
+  },
+  {
+    name: 'Infrastructure Monitoring Hub',
+    description:
+      'One place to see the health of every service, with live status, response-time charts and instant alerts so problems are fixed before users notice.',
+    tags: ['DevOps', 'Monitoring', 'Reliability'],
+    icon: 'pulse',
+    image: 'projects/monitoring.svg',
   },
 ];
 

@@ -306,18 +306,23 @@ function Projects() {
         <SectionHead kicker="Projects" title="Selected work" />
         <div className="projects">
           {projects.map((p) => (
-            <article className="card project reveal" key={p.name} data-tilt="8">
-              <div className="project__icon">
-                <Icon name={p.icon} size={22} />
+            <article className="card project reveal" key={p.name} data-tilt="6">
+              <div className="project__cover">
+                <img src={p.image} alt="" loading="lazy" />
               </div>
-              <h3>{p.name}</h3>
-              <p>{p.description}</p>
-              <div className="tags">
-                {p.tags.map((t) => (
-                  <span className="tag" key={t}>
-                    {t}
-                  </span>
-                ))}
+              <div className="project__body">
+                <div className="project__icon">
+                  <Icon name={p.icon} size={22} />
+                </div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <div className="tags">
+                  {p.tags.map((t) => (
+                    <span className="tag" key={t}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
