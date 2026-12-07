@@ -15,16 +15,24 @@ export function CustomCursor() {
 
   useEffect(() => {
     if (!enabled) return undefined;
-    document.documentElement.classList.add('has-custom-cursor');
+    // Hidden until the pointer first moves, so the ring never sits in the middle of the page.
+    document.documentElement.classList.add('has-custom-cursor', 'cursor-hidden');
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
     let rx = x;
     let ry = y;
+    let seen = false;
     let raf;
 
     const move = (e) => {
       x = e.clientX;
       y = e.clientY;
+      if (!seen) {
+        seen = true;
+        rx = x;
+        ry = y;
+        document.documentElement.classList.remove('cursor-hidden');
+      }
       if (dot.current) dot.current.style.transform = `translate(${x}px, ${y}px)`;
       document.documentElement.style.setProperty('--cursor-x', `${x}px`);
       document.documentElement.style.setProperty('--cursor-y', `${y}px`);
@@ -60,7 +68,7 @@ export function CustomCursor() {
     document.addEventListener('pointerenter', enter);
     return () => {
       cancelAnimationFrame(raf);
-      document.documentElement.classList.remove('has-custom-cursor');
+      document.documentElement.classList.remove('has-custom-cursor', 'cursor-hidden');
       window.removeEventListener('pointermove', move);
       document.removeEventListener('pointerover', over);
       window.removeEventListener('pointerdown', down);
@@ -99,8 +107,11 @@ export function ParticleField() {
     let running = true;
     const mouse = { x: -9999, y: -9999 };
 
+    // Colour comes from --particle on the canvas (set by the hero), else the theme accent.
     const color = () =>
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0f766e';
+      getComputedStyle(c).getPropertyValue('--particle').trim() ||
+      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() ||
+      '#0f766e';
 
     const resize = () => {
       const rect = c.parentElement.getBoundingClientRect();

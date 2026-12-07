@@ -18,35 +18,35 @@ export const profile = {
   ],
 };
 
-export const stats = [
-  { value: '10+', label: 'Years of experience' },
-  { value: '3', label: 'Companies' },
-  { value: 'AI', label: 'Product features' },
-];
-
 export const skills = [
   {
     group: 'AI products',
+    icon: 'spark',
     items: ['AI feature design', 'Intelligent assistants', 'Automation', 'Quality evaluation', 'Responsible AI'],
   },
   {
     group: 'Frontend',
+    icon: 'layout',
     items: ['User interfaces', 'Responsive design', 'Accessibility', 'Performance', 'Design systems'],
   },
   {
     group: 'Backend',
+    icon: 'server',
     items: ['APIs & services', 'Integrations', 'Authentication & access', 'Security', 'Scalability'],
   },
   {
     group: 'Data',
+    icon: 'database',
     items: ['Data modelling', 'Databases', 'Data pipelines', 'Analytics & reporting', 'Data quality', 'Data privacy'],
   },
   {
     group: 'DevOps',
+    icon: 'cloud',
     items: ['Cloud infrastructure', 'CI/CD pipelines', 'Containerisation', 'Infrastructure as code', 'Monitoring & alerting', 'Automated testing', 'Reliability'],
   },
   {
     group: 'Ways of working',
+    icon: 'users',
     items: ['System design', 'Code review', 'Agile teams', 'Mentoring', 'Documentation'],
   },
 ];
